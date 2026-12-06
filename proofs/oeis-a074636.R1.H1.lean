@@ -29,6 +29,14 @@ lemma go_b (n j : ℕ) : ∀ k, 1 ≤ k → go j k (b n k) = b n (k + j) := by
     rw [go_succ, ← b_succ n k hk, ih (k + 1) (by omega)]
     congr 1; omega
 
+lemma go_add (a : ℕ) : ∀ (b k : ℕ) (v : ℤ), go (a + b) k v = go b (k + a) (go a k v) := by
+  induction a with
+  | zero => intro b k v; simp [go]
+  | succ a ih =>
+    intro b k v
+    rw [show a + 1 + b = (a + b) + 1 by omega, go_succ, go_succ, ih]
+    congr 1; omega
+
 lemma of_go (n K : ℕ) (h : go K 1 (n : ℤ) = 0) : ∃ k : ℕ, 1 ≤ k ∧ b n k = 0 :=
   ⟨1 + K, by omega, by rw [← go_b n K 1 le_rfl]; exact h⟩
 theorem w1 : go 1 1 (1 : ℤ) = 0 := by decide +kernel
@@ -78,7 +86,18 @@ theorem w44 : go 203 1 (44 : ℤ) = 0 := by decide +kernel
 theorem w45 : go 322 1 (45 : ℤ) = 0 := by decide +kernel
 theorem w46 : go 229 1 (46 : ℤ) = 0 := by decide +kernel
 theorem w47 : go 73 1 (47 : ℤ) = 0 := by decide +kernel
-theorem w48 : go 61304 1 (48 : ℤ) = 0 := by decide +kernel
+theorem c48_0 : go 20000 1 (48 : ℤ) = (-19570 : ℤ) := by decide +kernel
+theorem c48_1 : go 20000 20001 (-19570 : ℤ) = (15478 : ℤ) := by decide +kernel
+theorem c48_2 : go 20000 40001 (15478 : ℤ) = (3411 : ℤ) := by decide +kernel
+theorem c48_3 : go 1304 60001 (3411 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w48 : go 61304 1 (48 : ℤ) = 0 := by
+  rw [show (61304 : ℕ) = 20000 + 41304 by norm_num, go_add, c48_0]
+  simp only [Nat.reduceAdd]
+  rw [show (41304 : ℕ) = 20000 + 21304 by norm_num, go_add, c48_1]
+  simp only [Nat.reduceAdd]
+  rw [show (21304 : ℕ) = 20000 + 1304 by norm_num, go_add, c48_2]
+  simp only [Nat.reduceAdd]
+  exact c48_3
 theorem w49 : go 159 1 (49 : ℤ) = 0 := by decide +kernel
 theorem w50 : go 285 1 (50 : ℤ) = 0 := by decide +kernel
 theorem w51 : go 285 1 (51 : ℤ) = 0 := by decide +kernel
@@ -89,7 +108,18 @@ theorem w55 : go 98 1 (55 : ℤ) = 0 := by decide +kernel
 theorem w56 : go 95 1 (56 : ℤ) = 0 := by decide +kernel
 theorem w57 : go 1244 1 (57 : ℤ) = 0 := by decide +kernel
 theorem w58 : go 15332 1 (58 : ℤ) = 0 := by decide +kernel
-theorem w59 : go 61304 1 (59 : ℤ) = 0 := by decide +kernel
+theorem c59_0 : go 20000 1 (59 : ℤ) = (-19570 : ℤ) := by decide +kernel
+theorem c59_1 : go 20000 20001 (-19570 : ℤ) = (15478 : ℤ) := by decide +kernel
+theorem c59_2 : go 20000 40001 (15478 : ℤ) = (3411 : ℤ) := by decide +kernel
+theorem c59_3 : go 1304 60001 (3411 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w59 : go 61304 1 (59 : ℤ) = 0 := by
+  rw [show (61304 : ℕ) = 20000 + 41304 by norm_num, go_add, c59_0]
+  simp only [Nat.reduceAdd]
+  rw [show (41304 : ℕ) = 20000 + 21304 by norm_num, go_add, c59_1]
+  simp only [Nat.reduceAdd]
+  rw [show (21304 : ℕ) = 20000 + 1304 by norm_num, go_add, c59_2]
+  simp only [Nat.reduceAdd]
+  exact c59_3
 theorem w60 : go 99 1 (60 : ℤ) = 0 := by decide +kernel
 theorem w61 : go 15332 1 (61 : ℤ) = 0 := by decide +kernel
 theorem w62 : go 903 1 (62 : ℤ) = 0 := by decide +kernel
@@ -127,7 +157,12 @@ theorem w93 : go 1244 1 (93 : ℤ) = 0 := by decide +kernel
 theorem w94 : go 356 1 (94 : ℤ) = 0 := by decide +kernel
 theorem w95 : go 160 1 (95 : ℤ) = 0 := by decide +kernel
 theorem w96 : go 15332 1 (96 : ℤ) = 0 := by decide +kernel
-theorem w97 : go 38122 1 (97 : ℤ) = 0 := by decide +kernel
+theorem c97_0 : go 20000 1 (97 : ℤ) = (-6049 : ℤ) := by decide +kernel
+theorem c97_1 : go 18122 20001 (-6049 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w97 : go 38122 1 (97 : ℤ) = 0 := by
+  rw [show (38122 : ℕ) = 20000 + 18122 by norm_num, go_add, c97_0]
+  simp only [Nat.reduceAdd]
+  exact c97_1
 theorem w98 : go 626 1 (98 : ℤ) = 0 := by decide +kernel
 theorem w99 : go 322 1 (99 : ℤ) = 0 := by decide +kernel
 theorem w100 : go 227 1 (100 : ℤ) = 0 := by decide +kernel
@@ -180,12 +215,22 @@ theorem w146 : go 1077 1 (146 : ℤ) = 0 := by decide +kernel
 theorem w147 : go 285 1 (147 : ℤ) = 0 := by decide +kernel
 theorem w148 : go 15332 1 (148 : ℤ) = 0 := by decide +kernel
 theorem w149 : go 7386 1 (149 : ℤ) = 0 := by decide +kernel
-theorem w150 : go 38122 1 (150 : ℤ) = 0 := by decide +kernel
+theorem c150_0 : go 20000 1 (150 : ℤ) = (-6049 : ℤ) := by decide +kernel
+theorem c150_1 : go 18122 20001 (-6049 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w150 : go 38122 1 (150 : ℤ) = 0 := by
+  rw [show (38122 : ℕ) = 20000 + 18122 by norm_num, go_add, c150_0]
+  simp only [Nat.reduceAdd]
+  exact c150_1
 theorem w151 : go 229 1 (151 : ℤ) = 0 := by decide +kernel
 theorem w152 : go 693 1 (152 : ℤ) = 0 := by decide +kernel
 theorem w153 : go 232 1 (153 : ℤ) = 0 := by decide +kernel
 theorem w154 : go 234 1 (154 : ℤ) = 0 := by decide +kernel
-theorem w155 : go 21429 1 (155 : ℤ) = 0 := by decide +kernel
+theorem c155_0 : go 20000 1 (155 : ℤ) = (4506 : ℤ) := by decide +kernel
+theorem c155_1 : go 1429 20001 (4506 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w155 : go 21429 1 (155 : ℤ) = 0 := by
+  rw [show (21429 : ℕ) = 20000 + 1429 by norm_num, go_add, c155_0]
+  simp only [Nat.reduceAdd]
+  exact c155_1
 theorem w156 : go 15332 1 (156 : ℤ) = 0 := by decide +kernel
 theorem w157 : go 601 1 (157 : ℤ) = 0 := by decide +kernel
 theorem w158 : go 15332 1 (158 : ℤ) = 0 := by decide +kernel
@@ -197,7 +242,42 @@ theorem w163 : go 1174 1 (163 : ℤ) = 0 := by decide +kernel
 theorem w164 : go 502 1 (164 : ℤ) = 0 := by decide +kernel
 theorem w165 : go 558 1 (165 : ℤ) = 0 := by decide +kernel
 theorem w166 : go 1768 1 (166 : ℤ) = 0 := by decide +kernel
-theorem w167 : go 223164 1 (167 : ℤ) = 0 := by decide +kernel
+theorem c167_0 : go 20000 1 (167 : ℤ) = (16785 : ℤ) := by decide +kernel
+theorem c167_1 : go 20000 20001 (16785 : ℤ) = (6334 : ℤ) := by decide +kernel
+theorem c167_2 : go 20000 40001 (6334 : ℤ) = (790 : ℤ) := by decide +kernel
+theorem c167_3 : go 20000 60001 (790 : ℤ) = (9964 : ℤ) := by decide +kernel
+theorem c167_4 : go 20000 80001 (9964 : ℤ) = (-39846 : ℤ) := by decide +kernel
+theorem c167_5 : go 20000 100001 (-39846 : ℤ) = (-83219 : ℤ) := by decide +kernel
+theorem c167_6 : go 20000 120001 (-83219 : ℤ) = (-26421 : ℤ) := by decide +kernel
+theorem c167_7 : go 20000 140001 (-26421 : ℤ) = (-129537 : ℤ) := by decide +kernel
+theorem c167_8 : go 20000 160001 (-129537 : ℤ) = (-89352 : ℤ) := by decide +kernel
+theorem c167_9 : go 20000 180001 (-89352 : ℤ) = (12484 : ℤ) := by decide +kernel
+theorem c167_10 : go 20000 200001 (12484 : ℤ) = (10553 : ℤ) := by decide +kernel
+theorem c167_11 : go 3164 220001 (10553 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w167 : go 223164 1 (167 : ℤ) = 0 := by
+  rw [show (223164 : ℕ) = 20000 + 203164 by norm_num, go_add, c167_0]
+  simp only [Nat.reduceAdd]
+  rw [show (203164 : ℕ) = 20000 + 183164 by norm_num, go_add, c167_1]
+  simp only [Nat.reduceAdd]
+  rw [show (183164 : ℕ) = 20000 + 163164 by norm_num, go_add, c167_2]
+  simp only [Nat.reduceAdd]
+  rw [show (163164 : ℕ) = 20000 + 143164 by norm_num, go_add, c167_3]
+  simp only [Nat.reduceAdd]
+  rw [show (143164 : ℕ) = 20000 + 123164 by norm_num, go_add, c167_4]
+  simp only [Nat.reduceAdd]
+  rw [show (123164 : ℕ) = 20000 + 103164 by norm_num, go_add, c167_5]
+  simp only [Nat.reduceAdd]
+  rw [show (103164 : ℕ) = 20000 + 83164 by norm_num, go_add, c167_6]
+  simp only [Nat.reduceAdd]
+  rw [show (83164 : ℕ) = 20000 + 63164 by norm_num, go_add, c167_7]
+  simp only [Nat.reduceAdd]
+  rw [show (63164 : ℕ) = 20000 + 43164 by norm_num, go_add, c167_8]
+  simp only [Nat.reduceAdd]
+  rw [show (43164 : ℕ) = 20000 + 23164 by norm_num, go_add, c167_9]
+  simp only [Nat.reduceAdd]
+  rw [show (23164 : ℕ) = 20000 + 3164 by norm_num, go_add, c167_10]
+  simp only [Nat.reduceAdd]
+  exact c167_11
 theorem w168 : go 2572 1 (168 : ℤ) = 0 := by decide +kernel
 theorem w169 : go 1757 1 (169 : ℤ) = 0 := by decide +kernel
 theorem w170 : go 1077 1 (170 : ℤ) = 0 := by decide +kernel
@@ -220,7 +300,12 @@ theorem w186 : go 1518 1 (186 : ℤ) = 0 := by decide +kernel
 theorem w187 : go 322 1 (187 : ℤ) = 0 := by decide +kernel
 theorem w188 : go 903 1 (188 : ℤ) = 0 := by decide +kernel
 theorem w189 : go 1757 1 (189 : ℤ) = 0 := by decide +kernel
-theorem w190 : go 21429 1 (190 : ℤ) = 0 := by decide +kernel
+theorem c190_0 : go 20000 1 (190 : ℤ) = (4506 : ℤ) := by decide +kernel
+theorem c190_1 : go 1429 20001 (4506 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w190 : go 21429 1 (190 : ℤ) = 0 := by
+  rw [show (21429 : ℕ) = 20000 + 1429 by norm_num, go_add, c190_0]
+  simp only [Nat.reduceAdd]
+  exact c190_1
 theorem w191 : go 604 1 (191 : ℤ) = 0 := by decide +kernel
 theorem w192 : go 734 1 (192 : ℤ) = 0 := by decide +kernel
 theorem w193 : go 332 1 (193 : ℤ) = 0 := by decide +kernel
@@ -252,7 +337,21 @@ theorem w218 : go 519 1 (218 : ℤ) = 0 := by decide +kernel
 theorem w219 : go 903 1 (219 : ℤ) = 0 := by decide +kernel
 theorem w220 : go 337 1 (220 : ℤ) = 0 := by decide +kernel
 theorem w221 : go 365 1 (221 : ℤ) = 0 := by decide +kernel
-theorem w222 : go 94329 1 (222 : ℤ) = 0 := by decide +kernel
+theorem c222_0 : go 20000 1 (222 : ℤ) = (-15709 : ℤ) := by decide +kernel
+theorem c222_1 : go 20000 20001 (-15709 : ℤ) = (-23298 : ℤ) := by decide +kernel
+theorem c222_2 : go 20000 40001 (-23298 : ℤ) = (40249 : ℤ) := by decide +kernel
+theorem c222_3 : go 20000 60001 (40249 : ℤ) = (19871 : ℤ) := by decide +kernel
+theorem c222_4 : go 14329 80001 (19871 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w222 : go 94329 1 (222 : ℤ) = 0 := by
+  rw [show (94329 : ℕ) = 20000 + 74329 by norm_num, go_add, c222_0]
+  simp only [Nat.reduceAdd]
+  rw [show (74329 : ℕ) = 20000 + 54329 by norm_num, go_add, c222_1]
+  simp only [Nat.reduceAdd]
+  rw [show (54329 : ℕ) = 20000 + 34329 by norm_num, go_add, c222_2]
+  simp only [Nat.reduceAdd]
+  rw [show (34329 : ℕ) = 20000 + 14329 by norm_num, go_add, c222_3]
+  simp only [Nat.reduceAdd]
+  exact c222_4
 theorem w223 : go 831 1 (223 : ℤ) = 0 := by decide +kernel
 theorem w224 : go 2043 1 (224 : ℤ) = 0 := by decide +kernel
 theorem w225 : go 454 1 (225 : ℤ) = 0 := by decide +kernel
@@ -265,7 +364,12 @@ theorem w231 : go 603 1 (231 : ℤ) = 0 := by decide +kernel
 theorem w232 : go 4775 1 (232 : ℤ) = 0 := by decide +kernel
 theorem w233 : go 540 1 (233 : ℤ) = 0 := by decide +kernel
 theorem w234 : go 14525 1 (234 : ℤ) = 0 := by decide +kernel
-theorem w235 : go 30900 1 (235 : ℤ) = 0 := by decide +kernel
+theorem c235_0 : go 20000 1 (235 : ℤ) = (579 : ℤ) := by decide +kernel
+theorem c235_1 : go 10900 20001 (579 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w235 : go 30900 1 (235 : ℤ) = 0 := by
+  rw [show (30900 : ℕ) = 20000 + 10900 by norm_num, go_add, c235_0]
+  simp only [Nat.reduceAdd]
+  exact c235_1
 theorem w236 : go 931 1 (236 : ℤ) = 0 := by decide +kernel
 theorem w237 : go 2400 1 (237 : ℤ) = 0 := by decide +kernel
 theorem w238 : go 693 1 (238 : ℤ) = 0 := by decide +kernel
@@ -284,7 +388,12 @@ theorem w250 : go 1768 1 (250 : ℤ) = 0 := by decide +kernel
 theorem w251 : go 5598 1 (251 : ℤ) = 0 := by decide +kernel
 theorem w252 : go 903 1 (252 : ℤ) = 0 := by decide +kernel
 theorem w253 : go 1768 1 (253 : ℤ) = 0 := by decide +kernel
-theorem w254 : go 30900 1 (254 : ℤ) = 0 := by decide +kernel
+theorem c254_0 : go 20000 1 (254 : ℤ) = (579 : ℤ) := by decide +kernel
+theorem c254_1 : go 10900 20001 (579 : ℤ) = (0 : ℤ) := by decide +kernel
+theorem w254 : go 30900 1 (254 : ℤ) = 0 := by
+  rw [show (30900 : ℕ) = 20000 + 10900 by norm_num, go_add, c254_0]
+  simp only [Nat.reduceAdd]
+  exact c254_1
 theorem w255 : go 388 1 (255 : ℤ) = 0 := by decide +kernel
 theorem w256 : go 558 1 (256 : ℤ) = 0 := by decide +kernel
 theorem w257 : go 3787 1 (257 : ℤ) = 0 := by decide +kernel
