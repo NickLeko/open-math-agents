@@ -805,7 +805,8 @@ theorem OMA.solution : OMA.R_oeis_a022462_R1.H2 := by
   have hk : k < 33608 := by
     by_contra hc
     push_neg at hc
-    have := (Nat.nth_le_nth Nat.infinite_setOf_prime).mpr hc
-    have := nthK
+    have h1 : Nat.nth Nat.Prime 33608 ≤ Nat.nth Nat.Prime k :=
+      (Nat.nth_le_nth Nat.infinite_setOf_prime).mpr hc
+    have h2 := nthK
     omega
   exact allCond k hk h2 h7
